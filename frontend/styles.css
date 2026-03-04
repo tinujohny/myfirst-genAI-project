@@ -1,0 +1,251 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #073042 0, #020617 40%, #000 100%);
+  color: #e5f5ff;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 1.25rem 1.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.header p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #8fb6d9;
+}
+
+.main {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 2fr);
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem 0;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  background: radial-gradient(circle at top left, #0b2533 0, #020617 55%, #000 100%);
+  border-radius: 1rem;
+  padding: 1.35rem 1.5rem 1.6rem;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(148, 163, 184, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e5f5ff;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.field-row > div {
+  flex: 1;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #7fb0ce;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e5f5ff;
+  font-size: 0.9rem;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+  color: #64748b;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.7),
+    0 0 24px rgba(34, 197, 94, 0.4);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: #cbd5f5;
+}
+
+.limit-field {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.limit-field input[type="number"] {
+  width: 4.25rem;
+  text-align: center;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: radial-gradient(circle at top left, #22c55e, #0ea5e9 55%, #22d3ee);
+  color: #020617;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 16px 40px rgba(8, 47, 73, 0.7);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-primary:active {
+  filter: brightness(0.95);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+}
+
+.status {
+  min-height: 1.2rem;
+  font-size: 0.82rem;
+  color: #7fb0ce;
+  margin-bottom: 0.75rem;
+}
+
+.status.error {
+  color: #fb7185;
+}
+
+.status.success {
+  color: #4ade80;
+}
+
+.result-section-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0.25rem 0 0.2rem;
+  color: #e5f5ff;
+}
+
+.result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.result-item {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-name {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #e5f5ff;
+}
+
+.result-meta {
+  font-size: 0.83rem;
+  color: #a5b4fc;
+  margin-top: 0.1rem;
+}
+
+.result-explanation {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #cbd5f5;
+}
+
+.footer {
+  padding: 0.75rem 1.75rem 1.4rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
